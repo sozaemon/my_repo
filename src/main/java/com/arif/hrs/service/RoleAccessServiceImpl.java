@@ -449,7 +449,16 @@ public class RoleAccessServiceImpl implements RoleAccessServiceDomain {
       roleAccessUploadRepository.save(m);
 
     }
-    headerModel.setStatus(UploadHeaderStatusEnum.COMPLETE);
+
+    Long notCompletedDetail = roleAccessUploadRepository
+        .count(RoleAccessSpecification.findUploadNotCompleted(uploadHeaderId));
+
+    if (notCompletedDetail > 0L) {
+      headerModel.setStatus(UploadHeaderStatusEnum.PROCESSING);
+    } else {
+      headerModel.setStatus(UploadHeaderStatusEnum.COMPLETE);
+    }
+
     uploadHeaderRepository.save(headerModel);
   }
 

@@ -33,4 +33,14 @@ public class RoleAccessSpecification {
 
     };
   }
+
+  public static Specification<RoleAccessUploadModel> findUploadNotCompleted(
+      Integer headerId) {
+    return (root, query, builder) -> {
+      Join<RoleAccessUploadModel, UploadHeaderModel> header = root.join("uploadHeader", JoinType.INNER);
+
+      return builder.and(builder.equal(header.get("id"), headerId),
+          builder.notEqual(root.get("uploadProperty").get("uploadStatus"), UploadStatusEnum.COMPLETED));
+    };
+  }
 }

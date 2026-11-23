@@ -1,0 +1,78 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+  <changeSet author="arif" id="202611201409-1">
+    <createTable tableName="t_schedule">
+      <column autoIncrement="true" name="id" startWith="1" type ="INTEGER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="t_shift_schedule_pk"/>
+      </column>
+      <column name="uuid" type="UUID"/>
+      <column name="code" type="VARCHAR(5)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="schedule_name" type="VARCHAR(150)">
+        <constraints nullable="false" />
+      </column>
+      <column name="start_date" type="TIMESTAMP WITHOUt TIME ZONE">
+        <constraints nullable="false" />
+      </column>
+      <column name="is_active" type="BOOLEAN" defaultValue="false" />
+      <column name="is_flexible" type="BOOLEAN" defaultValue="false" />
+
+      <column name="created" type="TIMESTAMP WITH TIME ZONE"/>
+      <column name="updated" type="TIMESTAMP WITH TIME ZONE"/>
+      <column name="createdby" type="VARCHAR(150)"/>
+      <column name="updatedby" type="VARCHAR(150)"/>
+    </createTable>
+  </changeSet>
+  <changeSet author="arif" id="202611201409-2">
+    <addUniqueConstraint columnNames="code" constraintName="t_schedule_unique_code" tableName="t_schedule"/>
+  </changeSet>
+  <changeSet author="arif" id="202611201409-3">
+    <addUniqueConstraint columnNames="uuid" constraintName="t_schedule_unique_uuid" tableName="t_schedule"/>
+  </changeSet>
+  <changeSet author="arif" id="202611201409-4">
+    <createIndex indexName="uq_t_schedule_code" tableName="t_schedule" unique="true">
+      <column name="code"/>
+    </createIndex>
+  </changeSet>
+  <changeSet author="arif" id="202611201409-5">
+    <createIndex indexName="uq_t_schedule_uuid" tableName="t_schedule" unique="true">
+      <column name="uuid"/>
+    </createIndex>
+  </changeSet>
+
+
+  <!--schedule shift-->
+  <changeSet author="arif" id="202611201409-6">
+    <createTable tableName="t_schedule_shift">
+      <column autoIncrement="true" name="id" startWith="1" type ="INTEGER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="t_shift_schedule_shift_pk"/>
+      </column>
+      <column name="uuid" type="UUID"/>
+      <column name="schedule_id" type="INTEGER" />
+      <column name="shift_id" type="INTEGER" />
+      <column name="rotation_index" type="INTEGER" />
+
+      <column name="created" type="TIMESTAMP WITH TIME ZONE"/>
+      <column name="updated" type="TIMESTAMP WITH TIME ZONE"/>
+      <column name="createdby" type="VARCHAR(150)"/>
+      <column name="updatedby" type="VARCHAR(150)"/>
+    </createTable>
+  </changeSet>
+  <changeSet author="arif" id="202611201409-7">
+    <addUniqueConstraint columnNames="uuid" constraintName="t_schedule_shift_unique_uuid" tableName="t_schedule_shift"/>
+  </changeSet>
+  <changeSet author="arif" id="202611201409-8">
+    <createIndex indexName="uq_t_schedule_shift_uuid" tableName="t_schedule_shift" unique="true">
+      <column name="uuid"/>
+    </createIndex>
+  </changeSet>
+  <changeSet author="arif" id="202611201409-9">
+    <addForeignKeyConstraint baseColumnNames="schedule_id" baseTableName="t_schedule_shift" constraintName="fk_schedule_shift_schedule" deferrable="false" initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="id" referencedTableName="t_schedule" validate="true"/>
+  </changeSet>
+  <changeSet author="arif" id="202611201409-10">
+    <addForeignKeyConstraint baseColumnNames="shift_id" baseTableName="t_schedule_shift" constraintName="fk_schedule_shift_shift" deferrable="false" initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="id" referencedTableName="t_shift" validate="true"/>
+  </changeSet>
+</databaseChangeLog>

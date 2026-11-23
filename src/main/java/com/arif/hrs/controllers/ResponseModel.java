@@ -9,6 +9,7 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import jakarta.persistence.EntityNotFoundException;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -42,6 +43,10 @@ public class ResponseModel<T> {
 
     if (e instanceof AuthenticationException) {
       this.message = "unauthorized";
+    }
+
+    if (e instanceof EntityNotFoundException) {
+      this.message = "entity not found";
     }
 
     if (e instanceof AccessDeniedException) {

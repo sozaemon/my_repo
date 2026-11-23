@@ -15,6 +15,8 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 import com.arif.hrs.controllers.ResponseModel;
 import com.arif.hrs.controllers.util.ControllerUtil;
 
+import jakarta.persistence.EntityNotFoundException;
+
 @ControllerAdvice
 public class AdviceController {
 
@@ -35,6 +37,13 @@ public class AdviceController {
     log.warn("validation failed: {}", message);
     return ResponseEntity.status(HttpStatus.BAD_REQUEST)
         .body(new ResponseModel<String>(message, "validation failed"));
+  }
+
+  @ExceptionHandler(EntityNotFoundException.class)
+  public ResponseEntity<ResponseModel<String>> handleEntityNotFoundException(
+      EntityNotFoundException ex) {
+    log.error("entity not found", ex);
+    return ControllerUtil.createEntityNotFoundResponse(ex);
   }
 
   @ExceptionHandler(Exception.class)

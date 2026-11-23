@@ -45,7 +45,6 @@ import lombok.extern.slf4j.Slf4j;
 
 @Service
 @Transactional(rollbackOn = Exception.class)
-
 @Slf4j
 public class UserServiceImpl implements UserServiceDomain {
 
