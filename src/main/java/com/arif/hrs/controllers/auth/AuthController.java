@@ -46,7 +46,6 @@ public class AuthController {
   private final AuthJwtService jwtService;
   private final CookieComponent cookieComponent;
 
-
   private final RoleMapper roleMapper;
 
   public AuthController(
@@ -63,7 +62,8 @@ public class AuthController {
   }
 
   @PostMapping("/login")
-  public ResponseEntity<ResponseModel<?>> createJwtToken(@Validated(ValidationGroups.LoginWithRole.class) @RequestBody LoginRequest request,
+  public ResponseEntity<ResponseModel<?>> createJwtToken(
+      @Validated(ValidationGroups.LoginWithRole.class) @RequestBody LoginRequest request,
       HttpServletResponse response) {
 
     log.info("AuthController {}", "create jwt token");
@@ -82,7 +82,7 @@ public class AuthController {
       List<String> roles = userAuthService
           .findUserRole(request.getUserName())
           .stream()
-          .map(RoleDto::getName).toList();
+          .map(m -> m.getName()).toList();
 
       if (!roles.contains(String.valueOf(request.getRole()))) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
@@ -168,7 +168,8 @@ public class AuthController {
   }
 
   @PostMapping("/user-roles")
-  public ResponseEntity<ResponseModel<?>> authenticateLoginAndFetchRole(@Validated(ValidationGroups.Login.class) @RequestBody LoginRequest request) {
+  public ResponseEntity<ResponseModel<?>> authenticateLoginAndFetchRole(
+      @Validated(ValidationGroups.Login.class) @RequestBody LoginRequest request) {
     log.info("Auth Controller {}:{}", "POST", "fetch User Roles");
     boolean isAuthenticated = authenticateLogin(request);
 

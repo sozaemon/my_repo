@@ -7,7 +7,6 @@ import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -27,7 +26,6 @@ import com.arif.hrs.domain.dto.UserDto;
 import com.arif.hrs.domain.service.UserServiceDomain;
 import com.arif.hrs.mapper.RoleMapper;
 import com.arif.hrs.mapper.UserMapper;
-import com.arif.hrs.model.RoleModel;
 import com.arif.hrs.model.UserModel;
 import com.arif.hrs.model.UserRoleModel;
 import com.arif.hrs.repository.RoleRepository;
@@ -184,11 +182,10 @@ public class UserServiceImpl implements UserServiceDomain {
       throw new EntityNotFoundException();
     }
 
-    return model.get().getUserRoles().stream()
-        .map(UserRoleModel::getRole)
-        .filter(role -> role != null)
-        .map(roleMapper::modelToDto)
-        .toList();
+    return model.get().getUserRoles()
+        .stream()
+        .filter(f -> f.getRole() != null)
+        .map(m -> roleMapper.modelToDto(m.getRole())).toList();
   }
 
   @Override
@@ -214,9 +211,10 @@ public class UserServiceImpl implements UserServiceDomain {
     }
 
     Set<Integer> existingRoleIds = existingUserRoles.stream()
-        .map(UserRoleModel::getRole)
-        .filter(Objects::nonNull)
-        .map(RoleModel::getId)
+        .filter(role -> role.getRole() != null)
+        .map(role -> {
+          return role.getRole().getId();
+        })
         .collect(Collectors.toSet());
 
     List<Integer> roleIdsToAdd = requestedRoleIds.stream()

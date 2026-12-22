@@ -1,0 +1,70 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext 
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd 
+    http://www.liquibase.org/xml/ns/dbchangelog 
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+  <changeSet author="arif" id="202612111050-1">
+    <createTable tableName="t_employee">
+      <column autoIncrement="true" name="id" startWith="1" type="INTEGER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="t_employee_pk"/>
+      </column>
+      <column name="first_name" type="TEXT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="last_name" type="TEXT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="gender" type="VARCHAR(1)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="identification_key" type="TEXT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="identification_type" type="TEXT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="tax_number" type="TEXT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="phone_number" type="TEXT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="email" type="TEXT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="employee_number" type="TEXT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="date_of_birth" type="TIMESTAMP WITHOUT TIME ZONE">
+        <constraints nullable="false"/>
+      </column>
+      <column name="uuid" type="UUID"/>
+      <column name="created" type="TIMESTAMP WITH TIME ZONE"/>
+      <column name="updated" type="TIMESTAMP WITH TIME ZONE"/>
+      <column name="createdby" type="VARCHAR(150)"/>
+      <column name="updatedby" type="VARCHAR(150)"/>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="arif" id="202612111050-2">
+    <createIndex indexName="idx_t_employee_identification_key" tableName="t_employee">
+      <column name="identification_key"/>
+    </createIndex>
+  </changeSet>
+  <changeSet author="arif" id="202612111050-3">
+    <createIndex indexName="idx_t_employee_employee_number" tableName="t_employee">
+      <column name="employee_number"/>
+    </createIndex>
+  </changeSet>
+  <changeSet author="arif" id="202612111050-4">
+    <addUniqueConstraint columnNames="employee_number"
+      constraintName="t_employee_unique_employee_number" tableName="t_employee"/>
+  </changeSet>
+  <changeSet author="arif" id="202612111050-5">
+    <addUniqueConstraint columnNames="uuid"
+      constraintName="t_employee_unique_uuid" tableName="t_employee"/>
+  </changeSet>
+</databaseChangeLog>

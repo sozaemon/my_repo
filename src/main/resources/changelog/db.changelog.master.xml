@@ -11,4 +11,5 @@
     <include file="changes/202610201401_upload_header.xml" relativeToChangelogFile="true"/>
     <include file="changes/202610031657_permission.xml" relativeToChangelogFile="true"/>
     <include file="changes/202611201409_shift_schedule.xml" relativeToChangelogFile="true"/>
+    <include file="changes/202612111050_employee.xml" relativeToChangelogFile="true"/>
 </databaseChangeLog>
