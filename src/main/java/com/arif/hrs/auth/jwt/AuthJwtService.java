@@ -37,7 +37,7 @@ public class AuthJwtService {
 
   public String createToken(Map<String, Object> additionalClaims, String username, Long expirationTime) {
 
-    if (additionalClaims == null){
+    if (additionalClaims == null) {
       additionalClaims = new HashMap<>();
     }
     JwtBuilder builder = Jwts.builder()
@@ -63,9 +63,9 @@ public class AuthJwtService {
   }
 
   public String extractUserName(String token) {
-    String userName= claims(token, Claims::getSubject);
+    String userName = claims(token, c -> c.getSubject());
 
-    if(userName == null){
+    if (userName == null) {
       userName = String.valueOf(this.extractAdditionalClaims(token, AuthConstant.CLAIMS_USERNAME));
     }
 
@@ -77,7 +77,7 @@ public class AuthJwtService {
   }
 
   public Date extractExpirationTime(String token) {
-    return claims(token, Claims::getExpiration);
+    return claims(token, c -> c.getExpiration());
   }
 
   public Boolean validateToken(String token, UserDetails user) {
@@ -101,7 +101,7 @@ public class AuthJwtService {
         .build()
         .parseClaimsJws(token)
         .getBody();
-    
+
     return claimsResolver.apply(claims);
   }
 

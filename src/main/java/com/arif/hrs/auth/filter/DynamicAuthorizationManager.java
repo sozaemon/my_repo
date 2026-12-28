@@ -12,7 +12,6 @@ import org.springframework.security.authorization.AuthorizationDecision;
 import org.springframework.security.authorization.AuthorizationManager;
 import org.springframework.security.authorization.AuthorizationResult;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.web.access.intercept.RequestAuthorizationContext;
 import org.springframework.stereotype.Component;
 import org.springframework.util.AntPathMatcher;
@@ -47,14 +46,7 @@ public class DynamicAuthorizationManager implements AuthorizationManager<Request
 
     // skip validation on white listed request
     if (Arrays
-        .asList(
-            "/api-docs",
-            "/swagger-ui/index.html",
-            "/api/auth" + AuthConstant.REFRESH_REQUEST,
-            "/api/user",
-            "/api/user/user-roles",
-            "/api/user/update-password",
-            "/api/permission/list")
+        .asList(AuthConstant.AUTH_WHITE_LIST)
         .contains(requestUri)) {
       return new AuthorizationDecision(true);
     }
@@ -67,14 +59,13 @@ public class DynamicAuthorizationManager implements AuthorizationManager<Request
 
     List<String> roles = auth.getAuthorities()
         .stream()
-        .map(GrantedAuthority::getAuthority)
+        .map(m -> m.getAuthority())
         .toList();
 
     List<AccessDto> roleAccess = accessService.getAccessByRolesAndPathAndMethod(roles, method);
 
     Boolean hasAccess = roleAccess.stream()
-        .map(AccessDto::getPath)
-        .anyMatch(m -> matcher.match(m, requestUri));
+        .anyMatch(m -> matcher.match(m.getPath(), requestUri));
 
     return new AuthorizationDecision(hasAccess);
   }

@@ -37,7 +37,9 @@ public class EmployeeServiceImpl implements EmployeeServiceDomain {
   @Override
   public Optional<EmployeeDto> getOne(Integer id) {
     log.info("Get Employee By Id {}", id);
-    return employeeRepository.findById(id).map(employeeMapper::modelToDto);
+    EmployeeModel model = employeeRepository.findById(id)
+        .orElseThrow(() -> new EntityNotFoundException("Employee not found: " + id));
+    return Optional.of(employeeMapper.modelToDto(model));
   }
 
   @Override

@@ -17,8 +17,8 @@ import com.arif.hrs.model.ScheduleModel;
 import com.arif.hrs.model.ScheduleShiftModel;
 import com.arif.hrs.model.ShiftModel;
 import com.arif.hrs.repository.ScheduleRepository;
+import com.arif.hrs.repository.ScheduleShiftRepository;
 import com.arif.hrs.repository.ShiftRepository;
-import com.arif.hrs.repository.specification.ScheduleShiftRepository;
 import com.arif.hrs.service.serviceutility.CommonImpl;
 
 import jakarta.persistence.EntityNotFoundException;

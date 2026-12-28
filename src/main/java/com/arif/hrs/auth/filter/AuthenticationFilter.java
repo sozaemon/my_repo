@@ -46,11 +46,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
     // Skip filtering for your public
 
     if (Arrays
-        .asList("/api/auth/login",
-            "/api/auth/logout",
-            "/api/auth/user-roles",
-            "/api-docs",
-            "/swagger-ui/index.html")
+        .asList(AuthConstant.FILTER_WHITE_LIST)
         .contains(path)) {
       return true;
     }
@@ -80,8 +76,6 @@ public class AuthenticationFilter extends OncePerRequestFilter {
     if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
       UserDetails user = userAuthService.loadUserByUsername(username);
       Boolean tokenIsValid = jwtService.validateToken(token, user);
-
-
 
       if (tokenIsValid.booleanValue()) {
         UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
