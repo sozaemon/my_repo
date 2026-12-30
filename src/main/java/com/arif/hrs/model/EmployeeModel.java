@@ -2,8 +2,12 @@ package com.arif.hrs.model;
 
 import java.sql.Timestamp;
 
+import com.arif.hrs.model.enums.EmployeeGenderEnum;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -14,9 +18,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity(name = "employeeModel")
-@Table(name = "t_employee",
-    uniqueConstraints = @UniqueConstraint(name = "t_employee_unique_employee_number",
-        columnNames = "employee_number"))
+@Table(name = "t_employee", uniqueConstraints = @UniqueConstraint(name = "t_employee_unique_employee_number", columnNames = "employee_number"))
 @Getter
 @Setter
 @NoArgsConstructor
@@ -34,7 +36,8 @@ public class EmployeeModel extends BasicModel {
   private String lastName;
 
   @Column(name = "gender")
-  private String gender;
+  @Enumerated(EnumType.STRING)
+  private EmployeeGenderEnum gender;
 
   @Column(name = "identification_key")
   private String identificationKey;

@@ -2,8 +2,6 @@ package com.arif.hrs.controllers.role;
 
 import java.util.List;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -27,12 +25,12 @@ import com.arif.hrs.domain.service.RoleServiceDomain;
 import com.arif.hrs.mapper.RoleMapper;
 
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 
 @RestController
 @RequestMapping("/api/role")
+@Slf4j
 public class RoleController {
-
-  private final Logger log = LoggerFactory.getLogger(getClass());
 
   private final RoleServiceDomain roleService;
   private final RoleMapper mapper;
