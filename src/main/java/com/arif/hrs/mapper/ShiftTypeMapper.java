@@ -18,6 +18,11 @@ public interface ShiftTypeMapper {
   @Mapping(source = "id", target = "id")
   @Mapping(source = "code", target = "code")
   @Mapping(source = "name", target = "name")
+  @Mapping(target = "uuid", ignore = true)
+  @Mapping(target = "created", ignore = true)
+  @Mapping(target = "updated", ignore = true)
+  @Mapping(target = "createdBy", ignore = true)
+  @Mapping(target = "updatedBy", ignore = true)
   public ShiftTypeModel dtoToModel(ShiftTypeDto dto);
 
   @Mapping(source = "id", target = "id")

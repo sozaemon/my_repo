@@ -21,6 +21,11 @@ public interface ShiftMapper {
   @Mapping(source = "shiftTypeId", target = "shiftType.id")
   @Mapping(source = "inToleranceId", target = "inTolerance.id")
   @Mapping(source = "outToleranceId", target = "outTolerance.id")
+  @Mapping(target = "uuid", ignore = true)
+  @Mapping(target = "created", ignore = true)
+  @Mapping(target = "updated", ignore = true)
+  @Mapping(target = "createdBy", ignore = true)
+  @Mapping(target = "updatedBy", ignore = true)
   public ShiftModel dtoToModel(ShiftDto dto);
 
   public Shift dtoToHttp(ShiftDto dto);

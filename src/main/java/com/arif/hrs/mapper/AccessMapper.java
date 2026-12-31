@@ -23,6 +23,11 @@ public interface AccessMapper {
   @Mapping(source = "path", target = "path")
   @Mapping(source = "method", target = "method")
   @Mapping(source = "description", target = "description")
+  @Mapping(target = "uuid", ignore = true)
+  @Mapping(target = "created", ignore = true)
+  @Mapping(target = "updated", ignore = true)
+  @Mapping(target = "createdBy", ignore = true)
+  @Mapping(target = "updatedBy", ignore = true)
   AccessModel dtoToModel(AccessDto dto);
 
   @Mapping(source = "id", target = "id")

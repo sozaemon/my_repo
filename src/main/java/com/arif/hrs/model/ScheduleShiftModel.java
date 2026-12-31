@@ -16,7 +16,7 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name = "t_schedule_shift")
-public class ScheduleShiftModel {
+public class ScheduleShiftModel extends BasicModel {
 
   @Id
   @Column(name = "id")

@@ -15,6 +15,11 @@ public interface RoleAccessUploadMapper {
 
   @Mapping(source = "uploadStatus", target = "uploadProperty.uploadStatus")
   @Mapping(source = "errorMessage", target = "uploadProperty.errorMessage")
+  @Mapping(target = "uuid", ignore = true)
+  @Mapping(target = "created", ignore = true)
+  @Mapping(target = "updated", ignore = true)
+  @Mapping(target = "createdBy", ignore = true)
+  @Mapping(target = "updatedBy", ignore = true)
   RoleAccessUploadModel dtoToModel(RoleAccessUploadDto dto);
 
   RoleAccessUpload dtoToHttp(RoleAccessUploadDto dto);

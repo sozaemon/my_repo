@@ -19,23 +19,18 @@ public interface RoleAccessMapper {
 
   @Mapping(source = "id", target = "id")
   @Mapping(source = "accessId", target = "access.id")
-  @Mapping(source = "accessName", target= "access.name")
+  @Mapping(source = "accessName", target = "access.name")
   @Mapping(source = "roleId", target = "role.id")
   @Mapping(source = "roleName", target = "role.name")
+  @Mapping(target = "uuid", ignore = true)
+  @Mapping(target = "created", ignore = true)
+  @Mapping(target = "updated", ignore = true)
+  @Mapping(target = "createdBy", ignore = true)
+  @Mapping(target = "updatedBy", ignore = true)
   public RoleAccessModel dtoToModel(RoleAccessDto dto);
 
-  @Mapping(source = "id", target = "id")
-  @Mapping(source = "accessId", target = "accessId")
-  @Mapping(source = "accessName", target = "accessName")
-  @Mapping(source = "roleId", target = "roleId")
-  @Mapping(source = "roleName", target = "roleName")
   public RoleAccess dtoToHttp(RoleAccessDto dto);
 
-  @Mapping(source = "id", target = "id")
-  @Mapping(source = "accessId", target = "accessId")
-  @Mapping(source = "accessName", target = "accessName")
-  @Mapping(source = "roleId", target = "roleId")
-  @Mapping(source = "roleName", target = "roleName")
   public RoleAccessDto httpToDto(RoleAccess http);
 
 }

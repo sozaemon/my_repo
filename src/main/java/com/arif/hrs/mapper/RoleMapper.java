@@ -23,6 +23,11 @@ public interface RoleMapper {
   @Mapping(source = "name", target = "name")
   @Mapping(source = "description", target = "description")
   @Mapping(source = "active", target = "active")
+  @Mapping(target = "uuid", ignore = true)
+  @Mapping(target = "created", ignore = true)
+  @Mapping(target = "updated", ignore = true)
+  @Mapping(target = "createdBy", ignore = true)
+  @Mapping(target = "updatedBy", ignore = true)
   RoleModel dtoToModel(RoleDto dto);
 
   @Mapping(source = "id", target = "id")

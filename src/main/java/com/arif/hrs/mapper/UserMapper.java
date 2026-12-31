@@ -22,6 +22,11 @@ public interface UserMapper {
   @Mapping(source = "email", target = "email")
   @Mapping(source = "expiryDate", target = "expiryDate")
   @Mapping(source = "fullName", target = "fullName")
+  @Mapping(target = "uuid", ignore = true)
+  @Mapping(target = "created", ignore = true)
+  @Mapping(target = "updated", ignore = true)
+  @Mapping(target = "createdBy", ignore = true)
+  @Mapping(target = "updatedBy", ignore = true)
   UserModel dtoToModel(UserDto dto);
 
   @Mapping(source = "id", target = "id")

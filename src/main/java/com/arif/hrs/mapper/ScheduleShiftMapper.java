@@ -12,6 +12,11 @@ public interface ScheduleShiftMapper {
 
   @Mapping(source = "scheduleId", target = "schedule.id")
   @Mapping(source = "shiftId", target = "shift.id")
+  @Mapping(target = "uuid", ignore = true)
+  @Mapping(target = "created", ignore = true)
+  @Mapping(target = "updated", ignore = true)
+  @Mapping(target = "createdBy", ignore = true)
+  @Mapping(target = "updatedBy", ignore = true)
   public ScheduleShiftModel dtoToModel(ScheduleShiftDto dto);
 
   @Mapping(source = "schedule.id", target = "scheduleId")
